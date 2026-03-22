@@ -1,0 +1,32 @@
+Class Structure
+
+Class: GlucoseEntry
+
+Represents a single glucose reading logged by the user.
+Attributes: id, date, time, glucoseLevel, notes
+Methods: validate(), toString()
+
+Class: DiaryManager
+
+Manages the collection of all glucose entries.
+Attributes: entries (list of GlucoseEntry)
+Methods: addEntry(), deleteEntry(), editEntry(), getAllEntries()
+
+Class: TableView
+
+Handles displaying entries in a table format.
+Attributes: tableData
+Methods: renderTable(), refreshTable()
+
+Class: GraphView
+
+Generates a graph based on the logged entries.
+Attributes: chartData
+Methods: generateGraph(), updateGraph()
+
+
+Class: ExportManager
+Handles exporting the diary data.
+
+Attributes: exportData
+Methods: exportToPDF(), exportToCSV()
