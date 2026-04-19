@@ -24,6 +24,14 @@ public class GlucoseEntry {
 		this.notes = notes;
 	}
 
+    public GlucoseEntry(GlucoseEntry e) {
+        this.id = e.id;
+        this.date = e.date;
+        this.time = e.time;
+        this.glucoseLevel = e.glucoseLevel;
+        this.notes = e.notes;
+    }
+
 	public int getID () {
 		return id;
 	}
@@ -74,7 +82,18 @@ public class GlucoseEntry {
 		return true;
 	}
 
-	
+	public boolean equals (Object o) {
+        if (o == null)
+            return false;
+        if (o == this)
+            return true;
+        if (!(o instanceof GlucoseEntry))
+            return false;
+
+        GlucoseEntry e = (GlucoseEntry) o;
+        return this.id == e.id && this.date.equals(e.date) && this.time.equals(e.time) && this.glucoseLevel == e.glucoseLevel;
+    }
+
 	public String toString () {
 
 		return "GlucoseEntry = {" + "id=" + id +", date=" + date + ", time=" + time +
